@@ -30,6 +30,8 @@ flowchart TD
 
 ## Quick start
 
+**[Installation for Codex, Antigravity, OpenCode and a reproducible example](docs/dot-install-and-use.en.md)**
+
 Requirements: Python 3.9+ for the helper; an AI agent with access to your approved reference-image generator, Blender GUI and a compatible Blender MCP connection for actual production. Blender's native bpy may be used for repeatable numerical tasks. No external API keys or packages are needed for the helper.
 
 1. Clone or download this repository. Put the repository directory in your agent's supported skills location, or ask the agent to read its [SKILL.md](SKILL.md) directly.
@@ -62,4 +64,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/dot-test-headflow.py
 
 ## Status and scope
 
-Version 1.0: the workflow controller has passed offline synthetic progression/error tests, and its eye-report format was checked against a real Blender audit. The project is an agent workflow specification and controller, **not a one-click 2D-to-3D reconstruction model**. The agent must perform actual image generation, Blender work and visual/geometry QA. End-to-end modeling generalization, final hair and whole-head acceptance still require independent real-world validation. It does not produce a speech-ready full-body avatar or guarantee perfect likeness. AI-generated reference images are design aids, not calibrated 3D measurements.
+Version 1.0.1: the workflow controller has passed offline synthetic progression/error tests, and its eye-report format was checked against a real Blender audit. The project is an agent workflow specification and controller, **not a one-click 2D-to-3D reconstruction model**. The agent must perform actual image generation, Blender work and visual/geometry QA. End-to-end modeling generalization, final hair and whole-head acceptance still require independent real-world validation. It does not produce a speech-ready full-body avatar or guarantee perfect likeness. AI-generated reference images are design aids, not calibrated 3D measurements.

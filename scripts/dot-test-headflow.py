@@ -49,6 +49,26 @@ class Flow(unittest.TestCase):
         self.assertTrue(all(x["language"]=="en" and "approved color reference" in x["prompt"] for x in en))
         self.assertTrue(all(x["language"]=="zh-TW" and "彩色參考圖" in x["prompt"] for x in zh))
         self.assertTrue(all(x["inputs"]==y["inputs"] for x,y in zip(en,zh)))
+    def test_offline_demo_both_languages(self):
+        demo=SCRIPT.resolve().parents[1]/"examples/dot-first-run.py"
+        for lang in ("en","zh-TW"):
+            out=self.root/f"demo-{lang}"
+            r=subprocess.run([sys.executable,str(demo),"--run",str(out),"--language",lang],capture_output=True,text=True)
+            self.assertEqual(r.returncode,0,r.stderr)
+            x=json.loads(r.stdout)
+            self.assertTrue(x["demo_only"])
+            self.assertEqual((x["prompts"],x["next"],x["passed"]),(21,"R0",[]))
+            self.assertEqual(x["prompt_example"]["language"],lang)
+            qa=m.load(out/"dot-r0-template.json")
+            self.assertEqual(qa["status"],"FAIL")
+            self.assertTrue(all(v is False for v in qa["checks"].values()))
+            self.assertTrue((out/"dot-synthetic-swatch-not-a-character.png").read_bytes().startswith(b"\x89PNG"))
+    def test_demo_refuses_overwrite(self):
+        demo=SCRIPT.resolve().parents[1]/"examples/dot-first-run.py"
+        before=(self.run/"dot-headflow-state.json").read_bytes()
+        r=subprocess.run([sys.executable,str(demo),"--run",str(self.run)],capture_output=True,text=True)
+        self.assertNotEqual(r.returncode,0)
+        self.assertEqual((self.run/"dot-headflow-state.json").read_bytes(),before)
     def test_no_skip(self): self.submit(self.fixture("G1"),ok=False)
     def test_missing_checks(self):
         q=self.fixture("R0");q["checks"]["identity_locked"]=False;self.submit(q,ok=False)
