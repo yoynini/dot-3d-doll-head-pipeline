@@ -3,7 +3,9 @@ name: dot-3d-doll-head-pipeline
 description: Convert an approved color character design into consistent multi-view color and clay references, then guide an AI agent through editable stylized 3D doll head modeling, Blender MCP plus bpy, eye/lid validation, independent hair and delivery. Use for cartoon or doll head turnarounds and head models, not real-person photogrammetry or image-only/video-only requests.
 ---
 
-# 3D Doll Head Pipeline v1.0
+# 3D Doll Head Pipeline v1.0.1
+
+[Installation and reproducible use examples](docs/dot-install-and-use.en.md)
 
 [繁體中文技能說明](SKILL.zh-TW.md)
 

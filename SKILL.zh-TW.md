@@ -3,7 +3,9 @@ name: dot-3d-doll-head-pipeline
 description: 從核准的彩色角色設計圖自動建立多角度彩色與無髮灰模參考、以 Blender MCP + bpy 從零建置可編輯 3D Doll 公仔頭模、做眼唇動態與獨立髮型驗收並歸檔交付。用於 Q版、公仔、可愛3D人物頭部及 turnarounds；不適用真人攝影測量、只要2D插畫或直接圖生影片。
 ---
 
-# 3D Doll Head Pipeline v1.0
+# 3D Doll Head Pipeline v1.0.1
+
+[安裝與可重現試跑教學](docs/dot-install-and-use.zh-TW.md)
 
 目標：同一個角色從彩色造型錨點到可旋轉、可編輯、有拓樸、雙眼與眼皮、眉毛、睫毛、鼻唇耳、獨立頭髮及基礎頭部控制的 Blender 白／灰模。白模指不使用正式彩色貼圖的中性造型；實際驗收優先採**中灰黏土**以顯示曲面細節。彩色是造型、色彩與髮型參考，不是實體幾何證據。不是自動生成一張看似3D的圖。
 
